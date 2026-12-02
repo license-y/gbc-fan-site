@@ -96,6 +96,9 @@ thumbnailCaption: ※写真はイメージです
 <li class="related-item py-2.5">
 <a href="/articles/date-cafe-kitasando-hotel-lounge/" class="group related-item-link"><span class="flex-1 flex flex-col"><span class="block text-[15px] font-semibold text-[#4A3728] group-hover:text-[#8A6D3B] group-hover:underline mb-1">東京・北参道カフェでホテルラウンジ気分のデート：渋谷・新宿エリアから歩いて10分</span><span class="block text-[13px] text-[#6B5745]">ホテルラウンジのような静かな空間で過ごす、二人のデートの時間をご紹介しています。</span></span></a>
 </li>
+<li class="related-item py-2.5">
+<a href="/articles/christmas-cafe-kitasando-gbc/" class="group related-item-link"><span class="flex-1 flex flex-col"><span class="block text-[15px] font-semibold text-[#4A3728] group-hover:text-[#8A6D3B] group-hover:underline mb-1">東京でクリスマスを過ごすなら？北参道のカフェで静かに祝う特別な時間</span><span class="block text-[13px] text-[#6B5745]">繁華街の混雑を避けて、昼のカフェで穏やかにクリスマスを祝う過ごし方をご紹介しています。</span></span></a>
+</li>
 </ul>
 
 <h3 class="text-base font-bold text-[#4A3728] mt-8 mb-3">家族・ペットと過ごす記念日</h3>
