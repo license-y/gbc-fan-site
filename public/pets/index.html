@@ -2584,5 +2584,12 @@
       e.preventDefault();
     });
   </script>
+<!-- GBC AI Concierge: 全公開ページ共通実装 (2026-12-07). 本番Worker/本番Turnstile/承認済みアセットを再利用。
+     名前空間#gbc-ai-concierge-root配下に限定。deferで非ブロッキング読込(表示速度への影響最小化)。
+     fixed-qa-manifest.jsをai-concierge.jsより先に読み込む(deferは文書順に実行)。 -->
+<link rel="stylesheet" href="/ai-concierge/ai-concierge.css">
+<div id="gbc-ai-concierge-root"></div>
+<script src="/ai-concierge/fixed-qa-manifest.js" defer></script>
+<script src="/ai-concierge/ai-concierge.js" defer></script>
 </body>
 </html>

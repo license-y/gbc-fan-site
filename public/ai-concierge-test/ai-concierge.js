@@ -360,6 +360,8 @@
       verifyFirst: "認証後に送信できます",
       turnstileHint: "送信前に認証をお願いします",
       error: "通信エラーが発生しました。しばらくしてから再度お試しください。",
+      errorRateLimit: "ただいまご利用が集中しているため、ご利用の上限に達しました。しばらく時間をおいてから、再度お試しください。",
+      errorAuth: "認証の有効期限が切れた可能性があります。ページを再読み込みしてから、もう一度お試しください。",
       welcome: "上質なひとときを。\n\nコーヒーやお食事、店内での過ごし方など、お気軽にご相談ください。",
       related: "関連記事",
       relatedFallbackTitle: "関連記事",
@@ -449,6 +451,8 @@
       verifyFirst: "Please verify to send",
       turnstileHint: "Please verify before sending",
       error: "A connection error occurred. Please try again shortly.",
+      errorRateLimit: "You've reached the usage limit for now. Please wait a little while and try again.",
+      errorAuth: "Your verification may have expired. Please reload the page and try again.",
       welcome: "Make yourself at home.\n\nExplore our coffee, discover our menu, or find the perfect way to enjoy your time with us.",
       related: "Related articles",
       relatedFallbackTitle: "Related article",
@@ -1873,7 +1877,14 @@
       .then(function (result) {
         if (result.status !== 200) {
           typing.remove();
-          addMessage("error", escapeHtml(t("error")));
+          // STEP2(2026-12-07): 正常な利用制限(429)・認証切れ(403)をシステム不具合と区別し、
+          // 利用者に状況が伝わる案内を出す。HTTPステータスはdevtoolsでも確認できるようconsoleにも出力。
+          // 利用制限値・セキュリティ設定は変更していない(表示のみの最小修正)。
+          var code = result.json && result.json.error;
+          console.warn("GBC AI concierge: non-200 response", result.status, code || "");
+          if (result.status === 429) addMessage("error", escapeHtml(t("errorRateLimit")));
+          else if (result.status === 403) addMessage("error", escapeHtml(t("errorAuth")));
+          else addMessage("error", escapeHtml(t("error")));
           return;
         }
         handleResult(result.json);

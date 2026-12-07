@@ -1,0 +1,790 @@
+/*
+ * GBC AI CONCIERGE — 共通チャットUIコンポーネント（STEP03-A）。
+ * 将来的に全記事・TPJへ展開できるよう、単一のCSS/JSファイルとして設計している。
+ * 既存ページのCSS(Tailwind)と名前空間が衝突しないよう、全セレクタを #gbc-ai-concierge-root 配下に限定する。
+ */
+#gbc-ai-concierge-root {
+  /* STEP03-D-2■G / STEP04-A■3: Quiet Luxury x Digital Hospitality パレット。
+     ダークブラウン/ゴールド/アイボリー/テキストブラウンはSTEP03-D-2で既に指定値と一致済み。
+     STEP04-Aでボーダー・カード背景の専用トークンを追加し、装飾用途を一元管理する。 */
+  --gbc-brown: #34271F;
+  --gbc-gold: #947A56;
+  --gbc-ivory: #F8F5EF;
+  --gbc-white: #FFFFFF;
+  --gbc-text: #49392D;
+  --gbc-border: #D6C7AF;
+  --gbc-card: #FCFAF6;
+  /* STEP04-A■4: 外部フォント通信を増やさず、英語見出しのみシステムの上品なセリフ体へ切り替える
+     ためのトークン(.gbc-font-enクラスで適用)。日本語は既存のNoto Serif/Sans JP系のまま。 */
+  --gbc-font-en-display: Georgia, 'Times New Roman', 'Noto Serif JP', serif;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+/* 起動ボタン（画面右下固定・横長・ラグジュアリー感） */
+#gbc-ai-concierge-root .gbc-launcher {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--gbc-brown);
+  color: var(--gbc-gold);
+  border: 1px solid rgba(148, 122, 86, 0.45);
+  border-radius: 999px;
+  padding: 14px 22px 14px 16px;
+  box-shadow: 0 6px 18px rgba(31, 22, 15, 0.28);
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+  max-width: calc(100vw - 32px);
+}
+#gbc-ai-concierge-root .gbc-launcher:hover {
+  /* STEP04-A■5: 過度なアニメーションを避け、ホバー時の持ち上げ(translateY)は廃止して影のみ強調する。 */
+  box-shadow: 0 8px 22px rgba(31, 22, 15, 0.34);
+}
+#gbc-ai-concierge-root .gbc-launcher-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  /* STEP04-H-4補足(ロゴ変更): 背景をゴールドからアイボリーへ変更し、赤いハート型ロゴ
+     (coffee-bean-heart)の視認性を確保する(ロゴ画像自体が白背景のため、円形の縁だけ
+     アイボリーがわずかに覗く構成。ダークブラウンのボタン背景・ゴールドの文字色は維持)。 */
+  background: var(--gbc-ivory);
+  color: var(--gbc-brown);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+/* STEP04-A-2■4: カラー絵文字を廃止し、単色ラインアイコン(インラインSVG)に統一。 */
+#gbc-ai-concierge-root .gbc-launcher-icon svg { width: 18px; height: 18px; }
+/* STEP04-H-4補足(ロゴ変更): 起動ボタンの赤いハート型ロゴ画像。文字とのバランスを見て
+   28px(34pxの円に対し3px相当の余白)を採用。画像読み込み前後のレイアウトずれを防ぐため、
+   width/heightをCSS・img属性の両方に明示する。 */
+#gbc-ai-concierge-root .gbc-launcher-icon img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+}
+#gbc-ai-concierge-root .gbc-launcher-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  text-align: left;
+}
+#gbc-ai-concierge-root .gbc-launcher-title {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--gbc-gold);
+}
+#gbc-ai-concierge-root .gbc-launcher-sub {
+  font-size: 11px;
+  color: rgba(250, 248, 245, 0.85);
+}
+#gbc-ai-concierge-root .gbc-launcher.gbc-hidden { display: none; }
+
+@media (max-width: 480px) {
+  #gbc-ai-concierge-root .gbc-launcher { padding: 12px 16px 12px 12px; gap: 9px; }
+  #gbc-ai-concierge-root .gbc-launcher-sub { display: none; }
+}
+
+/* チャットパネル */
+/* STEP03-A-2: PC版は420×700pxを基本とし、ビューポートが小さい場合は自動縮小する（画面外にはみ出さない）。 */
+#gbc-ai-concierge-root .gbc-panel {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 2147483001;
+  width: min(420px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  height: min(700px, calc(100vh - 40px));
+  background: var(--gbc-ivory);
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(31, 22, 15, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--gbc-border);
+}
+#gbc-ai-concierge-root .gbc-panel.gbc-hidden { display: none; }
+
+@media (max-width: 480px) {
+  #gbc-ai-concierge-root .gbc-panel {
+    right: 8px;
+    left: 8px;
+    bottom: 8px;
+    width: auto;
+    /* STEP03-D-2■A: iOS Safariは仮想キーボード表示時にvhの基準を縮めないため、dvh対応ブラウザでは
+       こちらを優先させる(非対応ブラウザは無効な値として無視され、上のvh指定がフォールバックとして残る)。
+       キーボード表示中の実際の追従はai-concierge.jsのVisual Viewport APIによるインラインheight上書きで行う。 */
+    height: min(85vh, calc(100vh - 16px));
+    height: min(85dvh, calc(100dvh - 16px));
+    border-radius: 16px;
+  }
+}
+
+/* ヘッダー */
+/* STEP03-A-2: AI回答表示領域を最優先で確保するため、ヘッダーの縦方向の余白・情報量を圧縮した
+   （eyebrow/subは1行に統合し、badgeはヘッダー内の余白を増やさず右側に収める）。 */
+#gbc-ai-concierge-root .gbc-header {
+  background: var(--gbc-brown);
+  color: var(--gbc-ivory);
+  /* STEP04-A-2■5/■3: バッジ廃止に合わせて縦方向の余白を切り詰め、回答領域に還元する。 */
+  padding: 8px 14px;
+  flex-shrink: 0;
+}
+#gbc-ai-concierge-root .gbc-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#gbc-ai-concierge-root .gbc-header-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--gbc-gold);
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+#gbc-ai-concierge-root .gbc-header-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+/* STEP04-A■4: 英語表示時のみ上品なラテン文字セリフ体へ切り替える(JSが言語切替時にクラスを付与)。 */
+#gbc-ai-concierge-root .gbc-header-title.gbc-font-en {
+  font-family: var(--gbc-font-en-display);
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+#gbc-ai-concierge-root .gbc-header-sub {
+  font-size: 10.5px;
+  /* STEP04-A■3: 小さい文字のコントラストを確保するため不透明度を引き上げ。 */
+  color: rgba(250, 248, 245, 0.88);
+}
+#gbc-ai-concierge-root .gbc-header-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+#gbc-ai-concierge-root .gbc-lang-toggle {
+  display: flex;
+  border: 1px solid rgba(148, 122, 86, 0.5);
+  border-radius: 999px;
+  overflow: hidden;
+}
+#gbc-ai-concierge-root .gbc-lang-btn {
+  background: transparent;
+  color: var(--gbc-ivory);
+  border: none;
+  font-size: 11px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+#gbc-ai-concierge-root .gbc-lang-btn.gbc-active {
+  background: var(--gbc-gold);
+  color: var(--gbc-brown);
+  font-weight: 700;
+}
+#gbc-ai-concierge-root .gbc-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--gbc-ivory);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+/* 質問カテゴリーの開閉バー・一覧 */
+/* STEP04-A-3■3/■4: 開閉バー(.gbc-toggle-bar)は常時表示・flex-shrink:0で高さを固定し、
+   「カテゴリー開閉ボタン」と「カテゴリー一覧の高さ制御」を構造的に分離する。
+   一覧(.gbc-cat-panel)のみが展開/折りたたみの対象で、クランプ計算の影響を受けるのも一覧側だけ。
+   taxonomy ID・質問ルーティングには一切触れず、タップ時に入力欄へ文例を入れる既存の挙動のみ再利用する。 */
+#gbc-ai-concierge-root .gbc-toggle-bar {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  background: rgba(148, 122, 86, 0.08);
+  border-bottom: 1px solid var(--gbc-border);
+}
+#gbc-ai-concierge-root .gbc-toggle-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  background: transparent;
+  border: none;
+  color: var(--gbc-brown);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 6px 0 14px;
+  cursor: pointer;
+  text-align: left;
+}
+#gbc-ai-concierge-root .gbc-toggle-icon { display: inline-flex; color: var(--gbc-gold); flex-shrink: 0; }
+#gbc-ai-concierge-root .gbc-toggle-icon svg { width: 17px; height: 17px; }
+#gbc-ai-concierge-root .gbc-toggle-label { flex: 1; }
+#gbc-ai-concierge-root .gbc-toggle-chevron {
+  display: inline-flex;
+  color: var(--gbc-gold);
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+#gbc-ai-concierge-root .gbc-toggle-chevron svg { width: 15px; height: 15px; }
+#gbc-ai-concierge-root .gbc-toggle-main.gbc-open .gbc-toggle-chevron { transform: rotate(180deg); }
+
+/* STEP04-A-3(予約ボタン最終配置): 開閉バー右端の独立したコンパクトな予約ボタン。
+   見た目の枠は小さく(高さ目安26px)保ちつつ、ボタン自体のpaddingでタップ領域を44pxに広げる。 */
+#gbc-ai-concierge-root .gbc-reserve-compact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+#gbc-ai-concierge-root .gbc-reserve-compact-chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--gbc-gold);
+  border-radius: 5px;
+  background: var(--gbc-card);
+  color: var(--gbc-text);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#gbc-ai-concierge-root .gbc-reserve-compact:hover .gbc-reserve-compact-chip { background: rgba(148, 122, 86, 0.14); }
+#gbc-ai-concierge-root .gbc-reserve-compact-icon { display: inline-flex; color: var(--gbc-gold); }
+#gbc-ai-concierge-root .gbc-reserve-compact-icon svg { width: 13px; height: 13px; }
+/* STEP04-D-3 ■9: 緊急時・アレルギー固定回答・生成AI出力防御の差し替え時のみ、常設予約ボタンを
+   一時的に非表示にする(サーバー側のsafety_responseフラグで制御、JS側で文字列判定はしない)。 */
+#gbc-ai-concierge-root .gbc-reserve-compact.gbc-hidden-safety { display: none; }
+
+/* STEP04-A-3■2: カテゴリー一覧の外枠。overflow:hiddenで「実際に割り当てられた高さ」を
+   超える内容を常に内部でクリップし、メッセージ領域側へ視覚的に溢れ出すことを構造的に防ぐ
+   (JSのclampQuickAreaHeight()が多少ずれた値を計算しても、見た目上の重複は発生しない)。 */
+#gbc-ai-concierge-root .gbc-cat-panel {
+  /* STEP04-A-5■5: メッセージ領域は選択中.gbc-temporarily-hiddenで非表示になり空間を奪い合わないため、
+     通常時はflex-shrinkせず内容量どおりの高さ(.gbc-cat-scrollのmax-height)を確保できる。
+     それでも画面が極端に短い場合に備えてflex-shrink:1は残し、header/開閉バー/Turnstile/
+     入力欄(いずれもflex-shrink:0)が画面外に押し出されることだけは常に防ぐ。 */
+  flex-shrink: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+#gbc-ai-concierge-root .gbc-cat-panel.gbc-collapsed { display: none; }
+#gbc-ai-concierge-root .gbc-cat-scroll {
+  padding: 10px 14px 12px;
+  overflow-y: auto;
+  /* STEP04-A-5■1/■2: JSによるpx計算を廃止し、CSS一本で確保する固定の上限値。
+     カード1枚の実測想定(padding10px+icon22px+gap4px+label1行分15px+padding10px=61px)×3段 +
+     行間gap8px×2段 + .gbc-cat-scroll自身のpadding(10px+12px) ≈ 221px。
+     ラベルの折り返し等の余裕を含めて280px(55vhが上回る狭い画面ではそちらが優先)を上限とし、
+     通常のPC・スマートフォン表示では6分類(2列×3段)がスクロールなしで収まる。 */
+  max-height: min(280px, 55vh);
+}
+
+/* STEP04-A-5■1/■2: カテゴリー選択中はメッセージ領域を一時的に非表示にして、
+   カテゴリー領域との空間の奪い合い自体を無くす(display:noneのみ、DOM・会話履歴は保持)。 */
+#gbc-ai-concierge-root .gbc-messages.gbc-temporarily-hidden { display: none; }
+
+/* 6分類の2列カードグリッド。 */
+#gbc-ai-concierge-root .gbc-cat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#gbc-ai-concierge-root .gbc-cat-card {
+  background: var(--gbc-card);
+  border: 1px solid var(--gbc-border);
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+#gbc-ai-concierge-root .gbc-cat-card:hover {
+  background: rgba(148, 122, 86, 0.12);
+}
+#gbc-ai-concierge-root .gbc-cat-card.gbc-active {
+  background: rgba(148, 122, 86, 0.14);
+  border-color: var(--gbc-gold);
+}
+#gbc-ai-concierge-root .gbc-cat-card-icon {
+  color: var(--gbc-gold);
+  line-height: 1;
+}
+#gbc-ai-concierge-root .gbc-cat-card-icon svg { width: 22px; height: 22px; }
+#gbc-ai-concierge-root .gbc-cat-card-label {
+  font-size: 11px;
+  color: var(--gbc-brown);
+  font-weight: 600;
+  line-height: 1.3;
+}
+/* カード展開時に表示される、目的別の細分化チップ(メニュー/目的別利用/食事の配慮)。 */
+#gbc-ai-concierge-root .gbc-cat-sub {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 2px 2px;
+}
+#gbc-ai-concierge-root .gbc-chip {
+  font-size: 11px;
+  background: var(--gbc-white);
+  border: 1px solid var(--gbc-border);
+  color: var(--gbc-brown);
+  border-radius: 999px;
+  padding: 5px 11px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+#gbc-ai-concierge-root .gbc-chip:hover { background: rgba(148, 122, 86, 0.15); }
+
+/* STEP04-D ■4■8: 選択型接客の「質問一覧」表示(カテゴリー・目的を選んだ後に実際の固定Q&A質問を
+   タップできる一覧)。既存の.gbc-cat-grid/.gbc-chipと同じ色・余白の語彙を踏襲し、新規トークンは
+   追加しない(ラグジュアリーUIの世界観・既存デザインを変更しない)。 */
+#gbc-ai-concierge-root .gbc-qlist-back {
+  grid-column: 1 / -1;
+  align-self: flex-start;
+  background: transparent;
+  border: none;
+  color: var(--gbc-gold);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 2px 6px;
+  cursor: pointer;
+  text-align: left;
+}
+#gbc-ai-concierge-root .gbc-qlist-back:hover { text-decoration: underline; }
+#gbc-ai-concierge-root .gbc-qlist {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#gbc-ai-concierge-root .gbc-qlist-item {
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.4;
+  background: var(--gbc-card);
+  border: 1px solid var(--gbc-border);
+  color: var(--gbc-text);
+  border-radius: 10px;
+  padding: 9px 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+#gbc-ai-concierge-root .gbc-qlist-item:hover {
+  background: rgba(148, 122, 86, 0.12);
+  border-color: var(--gbc-gold);
+}
+#gbc-ai-concierge-root .gbc-qlist-more {
+  grid-column: 1 / -1;
+  align-self: center;
+  margin-top: 2px;
+  background: transparent;
+  border: 1px solid var(--gbc-gold);
+  color: var(--gbc-brown);
+  border-radius: 999px;
+  font-size: 11px;
+  padding: 5px 14px;
+  cursor: pointer;
+}
+#gbc-ai-concierge-root .gbc-qlist-more:hover { background: rgba(148, 122, 86, 0.1); }
+
+/* STEP04-D ■6: 回答後の「関連質問」チップ。既存の.gbc-chipと同じ丸ピル意匠を再利用しつつ、
+   予約CTA(塗り)・一般案内リンク(アウトライン)とは異なる薄い枠線のみの控えめな見せ方にする。 */
+#gbc-ai-concierge-root .gbc-next-q {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--gbc-border);
+}
+#gbc-ai-concierge-root .gbc-next-q-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--gbc-brown);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+#gbc-ai-concierge-root .gbc-next-q-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#gbc-ai-concierge-root .gbc-next-q-chip {
+  font-size: 11.5px;
+  line-height: 1.3;
+  text-align: left;
+  max-width: 100%;
+}
+
+/* メッセージ領域 */
+#gbc-ai-concierge-root .gbc-messages {
+  /* STEP04-A-2■3: flex:1だけではmin-height:autoの既定値によりコンテンツ量次第で
+     想定より縮まない/はみ出すケースがあるため、min-height:0を明示し常に残り領域に追従させる。 */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* STEP03-A-2: AI回答の可読性を優先し、本文を14〜15pxに拡大・行間/余白を調整。 */
+#gbc-ai-concierge-root .gbc-msg {
+  max-width: 88%;
+  padding: 12px 15px;
+  border-radius: 14px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  white-space: pre-wrap;
+  /* STEP8-8追加指示: 長いURL・長い英単語等、通常の空白区切りでは折り返せない文字列が原因の
+     横スクロール対策。white-space:pre-wrapは改行・連続空白を保持するが、空白のない長い文字列
+     自体は折り返さないため、overflow-wrap:anywhereで単語内でも必要に応じて折り返す(個別の
+     長いURLを都度短縮するのではなく、どんな長さの文字列が来ても構造的にあふれない設計)。
+     overflow-x:hiddenのような「隠すだけ」の対策ではなく、内容を正しく折り返すことで
+     そもそも横方向にあふれる状況自体を発生させない。 */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+#gbc-ai-concierge-root .gbc-msg-user {
+  align-self: flex-end;
+  background: var(--gbc-brown);
+  color: var(--gbc-ivory);
+  border-bottom-right-radius: 4px;
+}
+#gbc-ai-concierge-root .gbc-msg-ai {
+  align-self: flex-start;
+  background: var(--gbc-card);
+  color: var(--gbc-text);
+  border: 1px solid var(--gbc-border);
+  border-bottom-left-radius: 4px;
+}
+#gbc-ai-concierge-root .gbc-msg-system {
+  align-self: center;
+  background: transparent;
+  /* STEP04-A■3: 小さい文字のコントラストを確保するため、アイボリー背景に対し十分な濃さの色に調整。 */
+  color: #5c4d3f;
+  font-size: 11px;
+}
+#gbc-ai-concierge-root .gbc-msg-error {
+  align-self: center;
+  background: #fde8e8;
+  color: #8a2b2b;
+  font-size: 12px;
+}
+/* STEP3(ビジュアルコンシェルジュ、画像カード): Quiet Luxuryの既存トーン(控えめな枠線・適切な
+   角丸・上品な余白)を維持し、写真を過度に大きくしない。派手な装飾・アニメーションは付けない。
+   横スクロールを発生させないようwidth:100%で親(.gbc-msg、max-width:88%)に追従する。 */
+#gbc-ai-concierge-root .gbc-image-card {
+  margin-top: 10px;
+  border: 1px solid var(--gbc-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--gbc-card);
+  max-width: 100%;
+}
+/* 標準の4比率(16:9/4:3/3:2/1:1)はaspect-ratioをインラインstyleで指定済み(JS側)。
+   "original"比率のみ、画像自体の縦横比を歪めないようaspect-ratioを強制せず、
+   読み込み完了までのレイアウト変動を抑えるためmax-heightのみで控えめに制約する。 */
+#gbc-ai-concierge-root .gbc-image-card[data-image-aspect="original"] {
+  max-height: 220px;
+}
+#gbc-ai-concierge-root .gbc-image-card-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+}
+#gbc-ai-concierge-root .gbc-image-card[data-image-aspect="original"] .gbc-image-card-img {
+  height: auto;
+  max-height: 220px;
+}
+/* STEP03-D-2■E: 関連記事をブランドカラー統一のカード型デザインに変更(最大3件、chat.ts側で上限制御)。 */
+#gbc-ai-concierge-root .gbc-related {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--gbc-border);
+  font-size: 12px;
+}
+#gbc-ai-concierge-root .gbc-related strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--gbc-brown);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+#gbc-ai-concierge-root .gbc-related ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#gbc-ai-concierge-root .gbc-related li {
+  border: 1px solid var(--gbc-border);
+  border-left: 3px solid var(--gbc-gold);
+  border-radius: 8px;
+  background: var(--gbc-card);
+}
+#gbc-ai-concierge-root .gbc-related a {
+  display: block;
+  padding: 8px 10px;
+  color: var(--gbc-text);
+  text-decoration: none;
+  line-height: 1.5;
+}
+#gbc-ai-concierge-root .gbc-related a:hover { background: rgba(148, 122, 86, 0.1); }
+/* STEP04-B■5: 予約CTA(gbc-cta-row、塗りのピル)とは視覚的に区別する一般案内リンク行。
+   予約を暗に促さないよう、アウトライン+控えめな配色にする。 */
+#gbc-ai-concierge-root .gbc-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+/* STEP8-8追加指示: 予約誘導ボタン(.gbc-cta-btn)を一般案内リンク(.gbc-link-btn)と同一の
+   Quiet Luxuryスタイル(アイボリー系背景/細いゴールド枠線/ダークブラウン文字)へ統一する。
+   個別のCSSを増やすのではなく、同一ルールセットを共有させることで二重管理を避ける
+   (濃いブラウン塗りつぶしだった従来のgbc-cta-btn専用背景色は廃止)。 */
+#gbc-ai-concierge-root .gbc-link-btn,
+#gbc-ai-concierge-root .gbc-cta-btn {
+  font-size: 11.5px;
+  background: transparent;
+  color: var(--gbc-brown);
+  border: 1px solid var(--gbc-gold);
+  border-radius: 999px;
+  padding: 6px 13px;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.15s ease;
+}
+#gbc-ai-concierge-root .gbc-link-btn:hover,
+#gbc-ai-concierge-root .gbc-cta-btn:hover {
+  background: rgba(148, 122, 86, 0.1);
+}
+#gbc-ai-concierge-root .gbc-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* STEP04-E-A ■7: 回答品質評価。Quiet Luxuryの既存デザインに合わせ、控えめで小さい表示とする
+   (目立つ色・大きなボタン・ポップアップは使わない)。安全回答(safety_response:true)・回答IDが
+   存在しない回答(フォールバック等)では、JS側(renderFeedback)がこのブロック自体を描画しない。 */
+#gbc-ai-concierge-root .gbc-feedback {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--gbc-border);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#gbc-ai-concierge-root .gbc-feedback-prompt {
+  color: var(--gbc-brown);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
+}
+#gbc-ai-concierge-root .gbc-feedback-buttons {
+  display: flex;
+  gap: 6px;
+}
+#gbc-ai-concierge-root .gbc-feedback-btn {
+  font-size: 11px;
+  font-family: inherit;
+  background: transparent;
+  color: var(--gbc-brown);
+  border: 1px solid var(--gbc-border);
+  border-radius: 999px;
+  padding: 4px 11px;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+#gbc-ai-concierge-root .gbc-feedback-btn:hover:not(:disabled) { background: rgba(148, 122, 86, 0.1); }
+#gbc-ai-concierge-root .gbc-feedback-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#gbc-ai-concierge-root .gbc-feedback-thanks {
+  color: var(--gbc-brown);
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+/* Turnstile */
+/* STEP03-A-2: ウィジェット自体(iframe)は非公式CSSで隠さず、size:"normal"のまま公式仕様で表示する。
+   周囲のラッパー余白のみを詰めて省スペース化する(セキュリティ機能・毎回の認証は変更しない)。 */
+#gbc-ai-concierge-root .gbc-turnstile-wrap {
+  padding: 4px 14px;
+  flex-shrink: 0;
+  border-top: 1px solid var(--gbc-border);
+  background: var(--gbc-white);
+  display: flex;
+  justify-content: center;
+}
+
+/* 入力フォーム */
+/* STEP03-D-2■B: .gbc-input-rowは現状input+送信ボタンの2要素だが、flex/gap/flex-shrink:0の
+   構造のまま将来マイク入力ボタンを3番目の子要素として追加できる(今回は音声入力自体は実装しない)。 */
+#gbc-ai-concierge-root .gbc-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  background: var(--gbc-white);
+  border-top: 1px solid var(--gbc-border);
+  flex-shrink: 0;
+}
+#gbc-ai-concierge-root .gbc-input {
+  flex: 1;
+  /* STEP03-D-2■B: flexアイテムの既定min-width:autoがinputの内在幅を基準に縮小を妨げ、
+     狭い画面で送信ボタンを画面外へ押し出していた原因。min-width:0で解消する。 */
+  min-width: 0;
+  box-sizing: border-box;
+  /* STEP04-A■3/■13: 視認性向上のため、ボーダーをより明確なアンティークゴールド系に統一。 */
+  border: 1.5px solid var(--gbc-border);
+  border-radius: 999px;
+  padding: 12px 16px;
+  /* STEP03-D-2■B: 16px未満だとiOS Safariがフォーカス時に自動拡大する既知の仕様のため16pxに変更。 */
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+}
+#gbc-ai-concierge-root .gbc-input:focus { border-color: var(--gbc-brown); }
+#gbc-ai-concierge-root .gbc-send-btn {
+  background: var(--gbc-brown);
+  color: var(--gbc-gold);
+  border: none;
+  border-radius: 999px;
+  padding: 0 18px;
+  min-width: 64px;
+  min-height: 44px;
+  box-sizing: border-box;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+#gbc-ai-concierge-root .gbc-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* STEP04-E-1 ■10: 音声入力ボタン。.gbc-input-rowの既定のflex/gap構造(STEP03-D-2■Bで
+   将来のマイクボタン追加を見越して設計済み)にそのまま子要素として収まる。
+   SpeechRecognition非対応ブラウザではJS側でgbc-hiddenを維持し、表示自体されない。 */
+#gbc-ai-concierge-root .gbc-mic-btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 999px;
+  background: var(--gbc-card);
+  border: 1.5px solid var(--gbc-border);
+  color: var(--gbc-brown);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+#gbc-ai-concierge-root .gbc-mic-btn.gbc-hidden { display: none; }
+#gbc-ai-concierge-root .gbc-mic-icon { width: 20px; height: 20px; display: flex; }
+#gbc-ai-concierge-root .gbc-mic-icon svg { width: 100%; height: 100%; }
+/* 認識中は塗り色を反転し、ひと目で録音中であることが分かるようにする(■11)。 */
+#gbc-ai-concierge-root .gbc-mic-btn.gbc-listening {
+  background: var(--gbc-brown);
+  color: var(--gbc-gold);
+  animation: gbc-mic-pulse 1.4s ease-in-out infinite;
+}
+@keyframes gbc-mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(148, 122, 86, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(148, 122, 86, 0.15); }
+}
+/* STEP04-E-1-A ■5で修正: 音声入力言語バッジ(JA/EN、回答言語とは独立にタップで切替可能)。
+   旧実装はマイクボタンの右下に絶対配置で重ねており、実際のタップ領域が約32×28px(44×44px未満)
+   だった。送信ボタン等の隣接要素との重複を避けつつ44×44pxを確保するため、マイクボタンから
+   独立した通常のflex兄弟要素(ネイティブ<button>)に変更した。これによりflexboxが要素間の
+   非重複を構造的に保証し、絶対配置のオフセット計算に依存しない。ネイティブbuttonのため、
+   既存の#gbc-ai-concierge-root button:focus-visible規則がそのまま適用される
+   (追加のCSSは不要)。見た目はマイクボタンと対になる同サイズの円形ボタンとし、
+   既存のゴールド/ブラウンの配色・Quiet Luxuryの意匠を維持する。 */
+#gbc-ai-concierge-root .gbc-voice-lang-badge {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--gbc-gold);
+  color: var(--gbc-brown);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  border: 1.5px solid var(--gbc-border);
+  cursor: pointer;
+  padding: 0;
+  appearance: none;
+}
+#gbc-ai-concierge-root .gbc-voice-lang-badge.gbc-hidden { display: none; }
+
+/* タイピングインジケーター */
+#gbc-ai-concierge-root .gbc-typing {
+  display: inline-flex;
+  gap: 4px;
+  align-self: flex-start;
+  padding: 10px 13px;
+  background: var(--gbc-white);
+  border: 1px solid var(--gbc-border);
+  border-radius: 14px;
+}
+#gbc-ai-concierge-root .gbc-typing span {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gbc-brown); opacity: 0.4;
+  animation: gbc-blink 1.2s infinite ease-in-out;
+}
+#gbc-ai-concierge-root .gbc-typing span:nth-child(2) { animation-delay: 0.2s; }
+#gbc-ai-concierge-root .gbc-typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes gbc-blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 0.9; } }
+
+/* STEP04-A■15: キーボード操作時のフォーカス表示を明示する(視認性・アクセシビリティ)。 */
+#gbc-ai-concierge-root button:focus-visible,
+#gbc-ai-concierge-root a:focus-visible,
+#gbc-ai-concierge-root input:focus-visible {
+  outline: 2px solid var(--gbc-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #gbc-ai-concierge-root * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
