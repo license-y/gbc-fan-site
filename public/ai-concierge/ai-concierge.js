@@ -677,8 +677,18 @@
   // 採用された赤いハート型ロゴ(coffee-bean-heart、B案)へ変更。ロゴの再生成・デザイン変更は
   // 行わず、承認済み画像をそのまま<img>で表示する(言語に依存しないため初期化時に一度だけ設定)。
   // width/height属性を明示し、画像読み込み前後のレイアウトずれ(CLS)を防止する。
+  // STEP05緊急修正(2026-12-07): ロゴはこのスクリプト(ai-concierge.js)と同じ階層に配置されている。
+  // 従来はページ相対パス指定だったため、全公開ページ(各階層)では/ai-concierge/配下のロゴに解決できず
+  // 404になっていた。スクリプト自身のURLから基準パスを導出し、全公開ページ(/ai-concierge/)・検証ページ
+  // (/ai-concierge-test/)・ローカルプレビュー(ルート配信)のいずれでも正しく解決させる(表示のみの修正)。
+  function conciergeAssetBase() {
+    var s = document.querySelector('script[src$="/ai-concierge.js"]') ||
+            document.querySelector('script[src$="ai-concierge.js"]');
+    if (s && s.getAttribute("src")) return s.getAttribute("src").replace(/[^/]*$/, "");
+    return "/ai-concierge/";
+  }
   el.launcherIcon.innerHTML =
-    '<img src="launcher-logo-heart.webp" width="28" height="28" alt="" />';
+    '<img src="' + conciergeAssetBase() + 'launcher-logo-heart.webp" width="28" height="28" alt="" />';
 
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
