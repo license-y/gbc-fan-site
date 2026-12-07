@@ -8,6 +8,7 @@ tags:
 pillar: true
 date: 2026-10-20
 hideAutoRelated: true
+enAlternateUrl: https://greenbeanscoffeeambassador.com/en/articles/special-occasion-cafe-tokyo/
 thumbnail: /assets/images/articles/anniversary-coffee-flowers-kitasando-gbc.jpg
 thumbnailAlt: 白いガーベラの花とコーヒーが並んだ卓上。記念日にふさわしい特別な時間をイメージした情景
 thumbnailCaption: ※写真はイメージです
