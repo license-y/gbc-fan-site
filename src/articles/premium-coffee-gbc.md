@@ -7,8 +7,8 @@ tags:
   - articles
   - コーヒー
   - 焙煎
-thumbnail: /assets/images/articles/premium-coffee-gbc.jpg
-thumbnailAlt: 自家焙煎機とExtract Chilling技法で抽出するGreen Beans Coffeeのプレミアムコーヒー
+thumbnail: /assets/images/articles/premium-coffee-gbc.jpg?v=cadc52d2
+thumbnailAlt: Green Beans Coffeeの非売品ブレンドコーヒー豆と自家焙煎・エクストラクトチリング技法によるプレミアムコーヒー
 ---
 
 **Green Beans Coffeeのプレミアムコーヒーは非売品ブレンド豆・自家焙煎・エクストラクトチリング技法の3要素が重なったオリジナルの一杯です。千駄ヶ谷でしか飲めない2,080円の特別なスペシャルティコーヒー体験です。**
