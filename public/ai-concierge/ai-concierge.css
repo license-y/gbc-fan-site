@@ -788,3 +788,23 @@
 @media (prefers-reduced-motion: reduce) {
   #gbc-ai-concierge-root * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
+
+/* STEP9-B: パネル下部のプライバシーポリシーリンク(控えめ・操作性に影響しない固定高さのフッター) */
+#gbc-ai-concierge-root .gbc-panel-foot {
+  flex-shrink: 0;
+  text-align: center;
+  padding: 6px 12px 8px;
+  background: var(--gbc-ivory);
+  border-top: 1px solid var(--gbc-border);
+}
+#gbc-ai-concierge-root .gbc-panel-foot a {
+  font-size: 11px;
+  color: var(--gbc-gold);
+  text-decoration: none;
+  opacity: 0.85;
+}
+#gbc-ai-concierge-root .gbc-panel-foot a:hover,
+#gbc-ai-concierge-root .gbc-panel-foot a:focus-visible {
+  text-decoration: underline;
+  opacity: 1;
+}

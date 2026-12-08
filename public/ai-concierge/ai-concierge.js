@@ -359,6 +359,7 @@
       sending: "送信中…",
       verifyFirst: "認証後に送信できます",
       turnstileHint: "送信前に認証をお願いします",
+      privacyLink: "プライバシーポリシー",
       error: "通信エラーが発生しました。しばらくしてから再度お試しください。",
       errorRateLimit: "ただいまご利用が集中しているため、ご利用の上限に達しました。しばらく時間をおいてから、再度お試しください。",
       errorAuth: "認証の有効期限が切れた可能性があります。ページを再読み込みしてから、もう一度お試しください。",
@@ -450,6 +451,7 @@
       sending: "Sending…",
       verifyFirst: "Please verify to send",
       turnstileHint: "Please verify before sending",
+      privacyLink: "Privacy Policy",
       error: "A connection error occurred. Please try again shortly.",
       errorRateLimit: "You've reached the usage limit for now. Please wait a little while and try again.",
       errorAuth: "Your verification may have expired. Please reload the page and try again.",
@@ -640,6 +642,8 @@
     '    <input type="text" class="gbc-input" id="gbc-input" />' +
     '    <button type="button" class="gbc-send-btn" id="gbc-send" disabled></button>' +
     "  </div>" +
+    // STEP9-B: パネル下部に日英のプライバシーポリシーリンク(言語に応じてhref/ラベルを切替、別タブ表示)。
+    '  <div class="gbc-panel-foot"><a id="gbc-privacy-link" href="/privacy-policy/" target="_blank" rel="noopener noreferrer"></a></div>' +
     "</div>";
 
   var el = {
@@ -669,6 +673,7 @@
     turnstileContainer: document.getElementById("gbc-turnstile"),
     input: document.getElementById("gbc-input"),
     send: document.getElementById("gbc-send"),
+    privacyLink: document.getElementById("gbc-privacy-link"),
     micBtn: document.getElementById("gbc-mic-btn"),
     micIcon: document.getElementById("gbc-mic-icon"),
     voiceLangBadge: document.getElementById("gbc-voice-lang-badge"),
@@ -706,6 +711,10 @@
     el.headerSub.textContent = t("headerSub");
     el.input.placeholder = t("placeholder");
     el.send.textContent = t("send");
+    if (el.privacyLink) {
+      el.privacyLink.textContent = t("privacyLink");
+      el.privacyLink.setAttribute("href", state.lang === "ja" ? "/privacy-policy/" : "/en/privacy-policy/");
+    }
     el.langJa.classList.toggle("gbc-active", state.lang === "ja");
     el.langEn.classList.toggle("gbc-active", state.lang === "en");
 
