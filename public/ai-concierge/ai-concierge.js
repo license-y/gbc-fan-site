@@ -1621,8 +1621,8 @@
       links: ["menu"],
     },
     menu_food_sets: {
-      ja: "フードはグルテンフリーセレクトワンプレート1,680円、ヴィーガンワンプレート2,180円、サンドイッチ1,380〜1,680円を11:00〜17:00にご提供しております。セットはGBCスペシャルセット3,980円（デカフェ不可）やプレミアムセット4,980円（デカフェ可）などをご用意しております。",
-      en: "We serve the gluten-free select one-plate (¥1,680), the vegan one-plate (¥2,180), and sandwiches (¥1,380–¥1,680) from 11:00–17:00. Set options include the GBC Special Set (¥3,980, no decaf) and the Premium Set (¥4,980, decaf available).",
+      ja: "フードはグルテンフリーセレクトワンプレート1,680円、サンドイッチ1,380〜1,680円を11:00〜17:00にご提供しております。セットはGBCスペシャルセット3,980円（デカフェ不可）やプレミアムセット4,980円（デカフェ可）などをご用意しております。植物性食材のヴィーガンセレクトワンプレートは、プレミアムセットや記念日の方向けのアニバーサリーセット（6,980円・要事前予約）のワンプレートとして、グルテンフリーのワンプレートに代えてお選びいただけます。",
+      en: "We serve the gluten-free select one-plate (¥1,680) and sandwiches (¥1,380–¥1,680) from 11:00–17:00. Set options include the GBC Special Set (¥3,980, no decaf) and the Premium Set (¥4,980, decaf available). A plant-based Vegan One Plate is available as the one-plate choice within the Premium Set and the reservation-only Anniversary Set (¥6,980, for special occasions), in place of the gluten-free plate.",
       categories: ["02", "03"],
       links: ["menu"],
     },
@@ -1645,8 +1645,8 @@
       categories: ["04"],
     },
     exp_lunch: {
-      ja: "ホテルラウンジのような落ち着いた空間で、コーヒーとお食事を愉しめるランチタイムのご利用にもおすすめです。グルテンフリーセレクトワンプレート（1,680円）、ヴィーガンワンプレート（2,180円）、サンドイッチ（1,380〜1,680円）を11:00〜17:00にご提供しております。おすすめはグリルチキンのグルテンフリーセレクトワンプレートです。",
-      en: "We welcome guests looking for a relaxed lunch — enjoying coffee and a meal in a calm, hotel-lounge-like setting. The gluten-free select one-plate (¥1,680), the vegan one-plate (¥2,180), and sandwiches (¥1,380–¥1,680) are served 11:00–17:00. Our recommendation is the gluten-free select one-plate with grilled chicken.",
+      ja: "ホテルラウンジのような落ち着いた空間で、コーヒーとお食事を愉しめるランチタイムのご利用にもおすすめです。グルテンフリーセレクトワンプレート（1,680円）やサンドイッチ（1,380〜1,680円）を11:00〜17:00にご提供しております。おすすめはグリルチキンのグルテンフリーセレクトワンプレートです。植物性食材のヴィーガンセレクトワンプレートをご希望の場合は、プレミアムセットやアニバーサリーセットのワンプレートとしてお選びいただけます。",
+      en: "We welcome guests looking for a relaxed lunch — enjoying coffee and a meal in a calm, hotel-lounge-like setting. The gluten-free select one-plate (¥1,680) and sandwiches (¥1,380–¥1,680) are served 11:00–17:00. Our recommendation is the gluten-free select one-plate with grilled chicken. If you'd prefer a plant-based meal, a Vegan One Plate can be chosen as the one-plate within the Premium Set or the Anniversary Set.",
       categories: ["03"],
     },
     exp_anniversary: {
@@ -1697,8 +1697,8 @@
       categories: ["06"],
     },
     dietary_vegan: {
-      ja: "ヴィーガンワンプレート（2,180円）とヴィーガンスイーツ（780円）をご用意しております。ヴィーガンワンプレートは11:00〜17:00のご提供で、特別な利用条件はございません。",
-      en: "We offer a vegan one-plate (¥2,180) and a vegan dessert (¥780). The vegan one-plate is served 11:00–17:00, with no special conditions required.",
+      ja: "植物性食材を使ったヴィーガンセレクトワンプレートをご用意しております。プレミアムセット（4,980円）や、記念日の方向けのアニバーサリーセット（6,980円・要事前予約）のワンプレートとして、グルテンフリーのワンプレートに代えてお選びいただけます。グルテンフリーとヴィーガンは異なる食のスタイルです。ヴィーガン対応のスイーツや詳しい料理内容・ご利用条件は、最新のメニューまたは店舗へ直接お問い合わせください。",
+      en: "We offer a plant-based Vegan One Plate, available as the one-plate choice within the Premium Set (¥4,980) and the reservation-only Anniversary Set (¥6,980, for special occasions), in place of the gluten-free plate. Gluten-free and vegan are different dietary styles. For vegan dessert availability and detailed dish or set conditions, please check the latest menu or contact the cafe directly.",
       categories: ["07"],
     },
     // STEP04-A-2■2: 実際のサーバー側(allergyPolicy.ts)と同じ固定文言をモックでも再現し、

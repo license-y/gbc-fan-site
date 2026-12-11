@@ -28,7 +28,7 @@ Compared to its neighbors, Kitasando has almost no big-name shopping or landmark
 
 ## Finding Green Beans Coffee
 
-This is the part that trips people up: Green Beans Coffee has no storefront sign. It's on the first floor of the RC Apartment building at 3-30-1 Sendagaya, Shibuya, and I still tell first-time visitors to watch the address carefully rather than look for a sign, or they'll walk right past it. Once you're inside, it's a self-roasting specialty coffee shop with more than 30 bean varieties, a gluten-free lunch menu, and seating that [welcomes dogs at every table](/en/articles/dog-friendly-cafe-tokyo/).
+This is the part that trips people up: Green Beans Coffee has no storefront sign. It's on the first floor of the RC Apartment building at 3-30-1 Sendagaya, Shibuya, and I still tell first-time visitors to watch the address carefully rather than look for a sign, or they'll walk right past it. Once you're inside, it's a self-roasting specialty coffee shop with more than 30 bean varieties, a gluten-free lunch menu, and seating that [welcomes dogs at every table](/en/articles/dog-friendly-cafe-tokyo/). There's a plant-based vegan one-plate option too for anyone who needs it, though it's part of the shop's set menus, so it's worth asking staff.
 
 The shop is open 10:30 to 18:30 with last orders at 18:00, though it closes on irregular days, so checking their Instagram before heading over is the safest bet. It's also worth knowing before you go: free Wi-Fi, power outlets, and an English menu are all available, and the shop takes cashless payment if you'd rather not carry cash.
 
