@@ -1621,14 +1621,14 @@
       links: ["menu"],
     },
     menu_food_sets: {
-      ja: "フードはグルテンフリーセレクトワンプレート1,680円、サンドイッチ1,380〜1,680円を11:00〜17:00にご提供しております。セットはGBCスペシャルセット3,980円（デカフェ不可）やプレミアムセット4,980円（デカフェ可）などをご用意しております。植物性食材のヴィーガンセレクトワンプレートは、プレミアムセットや記念日の方向けのアニバーサリーセット（6,980円・要事前予約）のワンプレートとして、グルテンフリーのワンプレートに代えてお選びいただけます。",
-      en: "We serve the gluten-free select one-plate (¥1,680) and sandwiches (¥1,380–¥1,680) from 11:00–17:00. Set options include the GBC Special Set (¥3,980, no decaf) and the Premium Set (¥4,980, decaf available). A plant-based Vegan One Plate is available as the one-plate choice within the Premium Set and the reservation-only Anniversary Set (¥6,980, for special occasions), in place of the gluten-free plate.",
+      ja: "フードはグルテンフリーセレクトワンプレート1,680円、ヴィーガンワンプレート2,180円、サンドイッチ1,380〜1,680円を11:00〜17:00にご提供しております。セットはGBCスペシャルセット3,980円（デカフェ不可）やプレミアムセット4,980円（デカフェ可）などをご用意しております。ヴィーガンのワンプレートは、プレミアムセットやアニバーサリーセット（6,980円・記念日限定・要事前予約）でもグルテンフリーのワンプレートに代えてお選びいただけます。",
+      en: "We serve the gluten-free select one-plate (¥1,680), the Vegan One Plate (¥2,180), and sandwiches (¥1,380–¥1,680) from 11:00–17:00. Set options include the GBC Special Set (¥3,980, no decaf) and the Premium Set (¥4,980, decaf available). The vegan plate can also be chosen within the Premium Set or the reservation-only Anniversary Set (¥6,980, for special occasions) in place of the gluten-free plate.",
       categories: ["02", "03"],
       links: ["menu"],
     },
     menu_bakery: {
-      ja: "ベーカリー・デザートは自家製米粉フォカッチャやしっとりチョコブラウニー、アップルパイ等が980円、和の彩りアイスクリームが780円でご用意しております。",
-      en: "Our bakery & dessert selection includes house-made rice-flour focaccia, chocolate brownie, and apple pie at ¥980, and our Japanese-style ice cream at ¥780.",
+      ja: "ベーカリー・デザートは自家製米粉フォカッチャやしっとりチョコブラウニー、アップルパイ等が980円、和の彩りアイスクリームや和のヴィーガンスイーツ（抹茶寒天・小豆・きな粉ボール等）が780円でご用意しております。",
+      en: "Our bakery & dessert selection includes house-made rice-flour focaccia, chocolate brownie, and apple pie at ¥980, and our Japanese-style ice cream and Japanese-inspired vegan sweets (matcha agar jelly, azuki beans, kinako balls) at ¥780.",
       categories: ["02"],
       links: ["menu"],
     },
@@ -1645,8 +1645,8 @@
       categories: ["04"],
     },
     exp_lunch: {
-      ja: "ホテルラウンジのような落ち着いた空間で、コーヒーとお食事を愉しめるランチタイムのご利用にもおすすめです。グルテンフリーセレクトワンプレート（1,680円）やサンドイッチ（1,380〜1,680円）を11:00〜17:00にご提供しております。おすすめはグリルチキンのグルテンフリーセレクトワンプレートです。植物性食材のヴィーガンセレクトワンプレートをご希望の場合は、プレミアムセットやアニバーサリーセットのワンプレートとしてお選びいただけます。",
-      en: "We welcome guests looking for a relaxed lunch — enjoying coffee and a meal in a calm, hotel-lounge-like setting. The gluten-free select one-plate (¥1,680) and sandwiches (¥1,380–¥1,680) are served 11:00–17:00. Our recommendation is the gluten-free select one-plate with grilled chicken. If you'd prefer a plant-based meal, a Vegan One Plate can be chosen as the one-plate within the Premium Set or the Anniversary Set.",
+      ja: "ホテルラウンジのような落ち着いた空間で、コーヒーとお食事を愉しめるランチタイムのご利用にもおすすめです。グルテンフリーセレクトワンプレート（1,680円）、ヴィーガンワンプレート（2,180円）、サンドイッチ（1,380〜1,680円）を11:00〜17:00にご提供しております。おすすめはグリルチキンのグルテンフリーセレクトワンプレートです。ヴィーガンのワンプレートはプレミアムセットやアニバーサリーセットでもお選びいただけます。",
+      en: "We welcome guests looking for a relaxed lunch — enjoying coffee and a meal in a calm, hotel-lounge-like setting. The gluten-free select one-plate (¥1,680), the Vegan One Plate (¥2,180), and sandwiches (¥1,380–¥1,680) are served 11:00–17:00. Our recommendation is the gluten-free select one-plate with grilled chicken. The vegan plate can also be chosen within the Premium Set or the Anniversary Set.",
       categories: ["03"],
     },
     exp_anniversary: {
@@ -1697,8 +1697,8 @@
       categories: ["06"],
     },
     dietary_vegan: {
-      ja: "植物性食材を使ったヴィーガンセレクトワンプレートをご用意しております。プレミアムセット（4,980円）や、記念日の方向けのアニバーサリーセット（6,980円・要事前予約）のワンプレートとして、グルテンフリーのワンプレートに代えてお選びいただけます。グルテンフリーとヴィーガンは異なる食のスタイルです。ヴィーガン対応のスイーツや詳しい料理内容・ご利用条件は、最新のメニューまたは店舗へ直接お問い合わせください。",
-      en: "We offer a plant-based Vegan One Plate, available as the one-plate choice within the Premium Set (¥4,980) and the reservation-only Anniversary Set (¥6,980, for special occasions), in place of the gluten-free plate. Gluten-free and vegan are different dietary styles. For vegan dessert availability and detailed dish or set conditions, please check the latest menu or contact the cafe directly.",
+      ja: "植物性食材を使ったヴィーガンワンプレート（2,180円）をご用意しております。高野豆腐を練り込んだ大豆ハンバーグに、旬野菜と自家製米粉フォカッチャを添えた一皿で、サイドディッシュ（きのこのビネガーワインソテー／旬野菜のソテー／ブロッコリーのソテーから1つ）と自家製ソース（オニオンソイソース／テリヤキソースから1つ）をお選びいただけます。抹茶寒天・小豆・きな粉ボールを使った和のヴィーガンスイーツ（780円）もございます。プレミアムセット（4,980円）やアニバーサリーセット（6,980円・記念日限定・要事前予約）では、グルテンフリーのワンプレートに代えてヴィーガンのワンプレートをお選びいただけます。",
+      en: "We offer a plant-based Vegan One Plate (¥2,180) — a soy patty made with koya-dofu, served with seasonal vegetables and house-made rice flour focaccia, with your choice of side dish (sautéed mushrooms, seasonal vegetables, or broccoli) and house-made sauce (onion soy or teriyaki). Japanese-inspired vegan sweets (¥780) with matcha agar jelly, sweet azuki beans, and kinako balls are also available. The vegan plate can also be chosen within the Premium Set (¥4,980) or the reservation-only Anniversary Set (¥6,980, for special occasions) in place of the gluten-free plate.",
       categories: ["07"],
     },
     // STEP04-A-2■2: 実際のサーバー側(allergyPolicy.ts)と同じ固定文言をモックでも再現し、

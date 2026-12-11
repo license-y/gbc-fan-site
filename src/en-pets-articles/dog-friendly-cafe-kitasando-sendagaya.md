@@ -49,7 +49,7 @@ What I wouldn't assume is a dedicated dog menu or dog treats, since I haven't se
 
 ## Coffee and Lunch With Your Dog
 
-The coffee here is roasted in-house, with more than 30 varieties across Fruity, Mild, Bitter, and Decaf profiles, and the barista will usually recommend one based on how you're feeling that day. On the food side, there's a gluten-free lunch built around a rice flour focaccia with a salad and a choice of main, which is handy if you or someone in your group avoids wheat. Order an eligible food item priced at ¥1,680 together with a drink and receive a complimentary drip coffee pack as part of the Coffee Experience Set — a small extra to take home after a slow lunch with your dog. [Where to Enjoy a Dog-Friendly Lunch in Tokyo](/en/pets/articles/dog-friendly-lunch-tokyo/) covers the sit-down meal side in more depth.
+The coffee here is roasted in-house, with more than 30 varieties across Fruity, Mild, Bitter, and Decaf profiles, and the barista will usually recommend one based on how you're feeling that day. On the food side, there's a gluten-free lunch built around a rice flour focaccia with a salad and a choice of main, which is handy if you or someone in your group avoids wheat. Order an eligible food item together with a drink and receive a complimentary drip coffee pack as part of the Coffee Experience Set — a small extra to take home after a slow lunch with your dog. [Where to Enjoy a Dog-Friendly Lunch in Tokyo](/en/pets/articles/dog-friendly-lunch-tokyo/) covers the sit-down meal side in more depth.
 
 ## A Cheki Photo for the Wall
 
