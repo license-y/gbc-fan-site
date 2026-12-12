@@ -1336,8 +1336,33 @@
       });
       html += "</div>";
     }
+    // ③-B Experience First: 「価格はこちら/View Pricing」。提案回答で価格を非表示にしたとき(固定Q&A経路)
+    // のみ、サーバーが json.pricing.priceAnswer(正式価格の回答)を同梱する。押下でクライアント側に表示し、
+    // 追加のAPI通信・Turnstile再認証・API原価を発生させない。安全回答(緊急時・アレルギー)では
+    // サーバーが pricing を返さないため、ここは発火しない(価格ボタンを出さない)。
+    if (json.pricing && json.pricing.available === true && typeof json.pricing.priceAnswer === "string" && json.pricing.priceAnswer) {
+      var priceLabel = state.lang === "ja" ? "価格はこちら" : "View Pricing";
+      html +=
+        '<div class="gbc-price-row">' +
+        '<button type="button" class="gbc-price-btn">' + escapeHtml(priceLabel) + "</button>" +
+        '<div class="gbc-price-answer" hidden>' + escapeHtml(json.pricing.priceAnswer).replace(/\n/g, "<br>") + "</div>" +
+        "</div>";
+    }
     return html;
   }
+
+  // ③-B: 価格確認ボタンの押下で、同梱済みの正式価格(json.pricing.priceAnswer)をクライアント側で表示する
+  // (再送信・Turnstile再認証・API通信なし)。安全回答では価格ボタン自体が描画されないため発火しない。
+  el.messages.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest(".gbc-price-btn") : null;
+    if (!btn) return;
+    if (isSafetyContext(btn)) return;
+    var row = btn.parentNode;
+    var ans = row ? row.querySelector(".gbc-price-answer") : null;
+    if (ans) ans.hidden = false;
+    btn.setAttribute("disabled", "disabled");
+    sendGa4Event("gbc_ai_pricing_click", { lang: state.lang, traffic_medium: TRAFFIC_MEDIUM });
+  });
 
   // STEP04-D ■6: 回答後の「関連質問」。サーバーが固定Q&A経路で一致した場合のみ返すjson.fixed_qa_idを
   // キーに、公開マニフェスト(FIXED_QA_MANIFEST_BY_ID)からrelatedNextIdsを解決して表示する。

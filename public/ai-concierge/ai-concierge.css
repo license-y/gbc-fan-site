@@ -808,3 +808,37 @@
   text-decoration: underline;
   opacity: 1;
 }
+
+/* ③-B Experience First: 価格確認ボタン(「価格はこちら/View Pricing」)。既存のQuiet Luxuryボタンと統一。 */
+#gbc-ai-concierge-root .gbc-price-row {
+  margin-top: 10px;
+}
+#gbc-ai-concierge-root .gbc-price-btn {
+  font-size: 11.5px;
+  background: transparent;
+  color: var(--gbc-brown);
+  border: 1px solid var(--gbc-gold);
+  border-radius: 999px;
+  padding: 6px 13px;
+  cursor: pointer;
+  display: inline-block;
+  font-family: inherit;
+  letter-spacing: 0.04em;
+}
+#gbc-ai-concierge-root .gbc-price-btn:hover {
+  background: var(--gbc-ivory);
+}
+#gbc-ai-concierge-root .gbc-price-btn[disabled] {
+  opacity: 0.55;
+  cursor: default;
+}
+#gbc-ai-concierge-root .gbc-price-answer {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--gbc-gold);
+  border-radius: 10px;
+  background: var(--gbc-ivory);
+  color: var(--gbc-brown);
+  font-size: 13px;
+  line-height: 1.7;
+}
